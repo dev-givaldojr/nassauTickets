@@ -8,13 +8,10 @@ Projeto das disciplinas **Front End** (Prof. João Ferreira) e **Back End Framew
 
 | Nome | Matrícula | Papel |
 |---|---|---|
-| _preencher_ | _000000_ | Scrum Master |
-| _preencher_ | _000000_ | Documentador |
-| _preencher_ | _000000_ | Desenvolvedor |
-| _preencher_ | _000000_ | Desenvolvedor |
-| _preencher_ | _000000_ | Testador |
+| Givaldo da Silva Junior | 01791655 | Scrum Master, Desenvolvedor, Testador|
+| Alana Campos Machado | 01803993 | Documentador, Desenvolvedor, Testador |
 
-> Substitua as linhas acima pelos dados reais da equipe antes de entregar. Deve haver apenas um Scrum Master.
+
 
 ## Objetivo
 
@@ -78,7 +75,6 @@ npm start
 
 Abra **http://localhost:3000**. Na primeira execução o banco e os usuários de teste são criados automaticamente.
 
-> Ao subir, o Node exibe `ExperimentalWarning: SQLite is an experimental feature`. É apenas um aviso do módulo `node:sqlite`, não um erro: a aplicação funciona normalmente.
 
 ### 2. Desenvolvimento (dois terminais, com recarregamento automático)
 
@@ -212,8 +208,6 @@ nassauTickets/
 **Não implementadas:** documentação Swagger/OpenAPI (a API está descrita neste README) · atualização do painel por WebSocket (usa consulta periódica a cada 2,5 s) · testes automatizados do frontend · Docker · pipeline de CI · relatórios exportados em PDF ou Excel · múltiplas instâncias do backend (a estratégia de concorrência atual pressupõe um processo e um arquivo de banco).
 
 ## Uso de IA generativa
-
-> Texto a revisar e ajustar pela equipe antes da entrega.
 
 Este projeto foi desenvolvido com apoio do **Claude (Anthropic)** na geração da estrutura inicial do código, dos testes e da documentação. A equipe revisou, executou e compreende todo o código entregue, e é capaz de explicá-lo na arguição.
 
