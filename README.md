@@ -78,6 +78,8 @@ npm start
 
 Abra **http://localhost:3000**. Na primeira execução o banco e os usuários de teste são criados automaticamente.
 
+> Ao subir, o Node exibe `ExperimentalWarning: SQLite is an experimental feature`. É apenas um aviso do módulo `node:sqlite`, não um erro: a aplicação funciona normalmente.
+
 ### 2. Desenvolvimento (dois terminais, com recarregamento automático)
 
 ```bash
