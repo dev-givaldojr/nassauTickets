@@ -10,6 +10,7 @@ Projeto das disciplinas **Front End** (Prof. João Ferreira) e **Back End Framew
 |---|---|---|
 | Givaldo da Silva Junior | 01791655 | Scrum Master, Desenvolvedor, Testador|
 | Alana Campos Machado | 01803993 | Documentador, Desenvolvedor, Testador |
+| Sérgio Luiz dos Santos Neto | 01819969 | Testador e Revisor de Código |
 
 
 
@@ -121,7 +122,7 @@ cd backend
 npm test
 ```
 
-São 14 testes de integração sobre a API: numeração, fluxo completo, recusa de transições inválidas, alternância com prioridade, não comparecimento após duas chamadas, **concorrência** (vários guichês chamando ao mesmo tempo), emissões simultâneas, painel, permissões por perfil, entradas inválidas, relatórios e descarte no fim do expediente.
+São 15 testes de integração sobre a API: numeração, fluxo completo, recusa de transições inválidas, alternância com prioridade, não comparecimento após duas chamadas, **concorrência** (vários guichês chamando ao mesmo tempo), bloqueio de atendimento simultâneo pelo mesmo atendente, emissões simultâneas, painel, permissões por perfil, entradas inválidas, relatórios e descarte no fim do expediente.
 
 ## Roteiro de demonstração
 

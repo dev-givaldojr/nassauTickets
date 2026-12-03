@@ -171,6 +171,8 @@ api.post('/chamar', exigir(ATENDENTES), (req, res) => {
   const senha = transacao(() => {
     const ocupado = db.prepare(`SELECT numero FROM senhas WHERE dia = ? AND guiche = ? AND estado IN (${ATIVOS.map(() => '?').join(',')})`).get(dia, guiche, ...ATIVOS);
     if (ocupado) throw new Erro(409, `O guichê ${guiche} ainda está com a senha ${ocupado.numero}.`);
+    const atendimentoAtivo = db.prepare(`SELECT numero FROM senhas WHERE dia = ? AND atendente_id = ? AND estado IN (${ATIVOS.map(() => '?').join(',')})`).get(dia, req.usuario.id, ...ATIVOS);
+    if (atendimentoAtivo) throw new Erro(409, `Você ainda está com a senha ${atendimentoAtivo.numero}.`);
 
     const { proximo } = db.prepare('SELECT proximo FROM fila WHERE id = 1').get();
     const ordem = proximo === 'SP' ? ['SP', 'SE', 'SG'] : ['SE', 'SG', 'SP'];
