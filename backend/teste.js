@@ -78,11 +78,23 @@ test('duas chamadas sem comparecer → NAO_COMPARECEU e segue a fila', async () 
 
 test('CONCORRÊNCIA: guichês chamando juntos nunca recebem a mesma senha', async () => {
   for (let i = 0; i < 6; i += 1) await emitir('SG');
-  const resp = await Promise.all([1, 2, 3].map((g) => chamar(g)));
+  const resp = await Promise.all([[1, tokens.a1], [2, tokens.a2], [3, tokens.gestor]].map(([g, token]) => chamar(g, token)));
   const numeros = resp.filter((r) => r.status === 200).map((r) => r.dados.numero);
   assert.equal(numeros.length, 3);
   assert.equal(new Set(numeros).size, 3);
-  for (const r of resp) await atender(tokens.a1, r.dados.id);
+  for (const [i, r] of resp.entries()) await atender([tokens.a1, tokens.a2, tokens.gestor][i], r.dados.id);
+});
+
+test('atendente não abre outra senha enquanto já tem atendimento ativo', async () => {
+  await emitir('SG');
+  await emitir('SG');
+  const primeira = (await chamar(1, tokens.a1)).dados;
+  assert.equal((await chamar(2, tokens.a1)).status, 409);
+  assert.equal((await pedir('GET', '/atendimento/atual', { token: tokens.a1 })).dados.id, primeira.id);
+  await atender(tokens.a1, primeira.id);
+  const segunda = (await chamar(2, tokens.a1)).dados;
+  assert.notEqual(segunda.id, primeira.id);
+  await atender(tokens.a1, segunda.id);
 });
 
 test('emissões simultâneas geram sequência sem repetição', async () => {
